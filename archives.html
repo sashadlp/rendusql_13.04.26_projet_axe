@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+
+<div class="section section1"> 
+    
+   <a href="accueil.html" class="logo-link">
+    
+    <div class="box2">
+        
+        <img src="Unico_Anello.png" alt="Logo" height="150" width="150">
+       
+    </div>
+<h1>Archives de la Terre du Milieu</h1>
+<p>Recherchez un personnage (ex: Frodo, Gandalf, Legolas...)</p>
+
+<input type="text" id="characterName" placeholder="Nom du personnage" />
+<button id="searchBtn">Rechercher</button>
+
+<div id="result"></div>
+
+<script>
+    document.getElementById('searchBtn').addEventListener('click', () => {
+        const name = document.getElementById('characterName').value;
+        const resultDiv = document.getElementById('result');
+        
+        // On appelle votre fichier PHP (supposons qu'il s'appelle lotr.php)
+        // On ajoute un filtre de nom pour l'API : ?name=/nom/i (le 'i' pour insensible à la casse)
+        const url = `test-librairie.php?resource=character?name=/${name}/i`;
+
+        resultDiv.innerHTML = "Chargement depuis les mines de la Moria...";
+
+        fetch(url)
+        .then(response => {
+            if (!response.ok) throw new Error('Erreur réseau ou API');
+            return response.json();
+        })
+        .then(data => {
+            resultDiv.innerHTML = ""; // On vide le div
+
+            if (data.docs.length === 0) {
+                resultDiv.innerHTML = "Aucun personnage trouvé.";
+                return;
+            }
+
+            // On boucle sur les résultats (car il peut y avoir plusieurs homonymes)
+            data.docs.forEach(char => {
+                const charDiv = document.createElement('div');
+                charDiv.className = 'character-card';
+                charDiv.innerHTML = `
+                    <p><strong>Nom :</strong> ${char.name}</p>
+                    <p><strong>Race :</strong> ${char.race || 'Inconnue'}</p>
+                    <p><strong>Région :</strong> ${char.realm || 'N/A'}</p>
+                    <p><strong>Lien Wiki :</strong> <a href="${char.wikiUrl}" target="_blank">Voir sa fiche</a></p>
+                `;
+                resultDiv.appendChild(charDiv);
+            });
+        })
+        .catch(error => {
+            console.error('Erreur : ', error);
+            resultDiv.innerText = "Erreur lors de la récupération des données de l'API.";
+        });
+    });
+</script>
+
+</body>
+</html>

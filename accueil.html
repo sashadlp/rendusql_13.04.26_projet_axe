@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Dragon</title>
+
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/Flip.min.js"></script>
+
+
+
+<link rel="stylesheet" href="styleaccueil.css">
+
+</head>
+
+<body id="body">
+
+
+<div class="section section1"> 
+    
+   <a href="accueil.html" class="logo-link">
+    
+    <div class="box2">
+        
+        <img src="Unico_Anello.png" alt="Logo" height="150" width="150">
+       
+    </div>
+</a>
+     <h1>Green Dragon</h1>    
+    <button id="boutonmenu">☰</button>
+    <div class="badge-nouveau"><button id="BoutonTheme">Passer en mode clair</button></div>
+    
+</div>
+
+<!-- MENU LATERAL -->
+<div id="Menu">
+    <a href="accueil.html">Accueil</a>
+    <a href="Boutique.html">Boutique</a>
+    <a href="place du marché.html">Place du marché</a>
+    <a href="Ma collection.html">Ma collection</a>
+    <a href="A propos de nous.html">À propos de nous</a>
+    <a href="connexion.html">Espace interne</a>
+</div>
+
+
+<div class="wrapper">
+
+<div class="container">
+
+<a href="potc1.html">
+<img src="lotr1.webp" alt="">
+</a>
+
+<a href="potc2.html">
+<img src="lotr2.jpeg" alt="">
+</a>
+
+<a href="index.html">
+<img src="lotr3.webp" alt="">
+</a>
+
+
+</div>
+
+<div class="buttons">
+    <button id="next">Next</button>
+    <button id="prev">Previous</button>
+</div>
+
+</div>
+
+<div class="drag-proxy"></div>
+
+
+<!-- FORMULAIRE -->
+<div class="questionnaire-box">
+
+<div class="message-error">
+<ul></ul>
+</div>
+
+<div class="message-success">
+Formulaire envoyé !
+</div>
+
+<form action="" method="POST">
+
+<div>
+<label for="pseudo">Pseudo</label>
+<input type="text" name="pseudo" id="pseudo">
+</div>
+
+<div>
+<label for="email">Email</label>
+<input type="email" name="email" id="email">
+</div>
+
+<div>
+<label for="password">Mot de passe</label>
+<input type="password" name="password" id="password">
+</div>
+
+<div>
+<label for="password2">Entrer à nouveau le mot de passe</label>
+<input type="password" name="password2" id="password2">
+</div>
+
+<h2>Quel est ton film Seigneur des anneaux préféré ?</h2>
+
+<div>
+<input type="radio" name="film" id="potc1">
+<label for="potc1">Le seigneur des anneaux : la communauté de l'anneau</label>
+</div>
+
+<div>
+<input type="radio" name="film" id="potc2">
+<label for="potc2">Le seigneur des anneaux : les deux tours</label>
+</div>
+
+<div>
+<input type="radio" name="film" id="potc3">
+<label for="potc3">Le seigneur des anneaux: le retour du roi</label>
+</div>
+
+
+
+<button type="submit">Enregistrer</button>
+ <button onclick="afficheNotif()">Envoyer</button>
+ <div class="notif" id="notif">Message envoyé</div>
+    <div class="loader"></div> 
+
+
+</form>
+
+
+</div>
+
+
+
+
+<script src="animation.js"></script>
+<script src="main2.js"></script>
+
+</body>
+</html>

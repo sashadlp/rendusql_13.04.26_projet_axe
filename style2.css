@@ -1,0 +1,200 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-size: 24px;
+    font-family: "Pieces_of_Eight", sans-serif;
+    font-style: oblique;
+    color: rgb(255, 255, 255);
+    background-image: url("mordorpaper.jpg"); 
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    transition: background-color 0.5s, color 0.5s; /*permet une transition entre les changement de couleur de tewxte et le changement de theme*/
+}
+
+
+body.light {
+    background-image: url("carte\ terre\ du\ milieux.jpg");
+    color: rgb(157, 228, 177);
+
+}
+
+/*code css animation bouton mode claire sombre*/
+.badge-nouveau{
+    display: inline-block;
+    background: #e74c3c;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {/*modifie la taille du logo ce qui donne leffet battement de coeur*/
+    0%{transform: scale(1);}
+    50%{transform: scale(1.15)}
+    100%{transform: scale(1);}
+}
+/*code css des bouton mode claire sombre*/
+#BoutonTheme {
+    padding: 10px 20px;
+    font-size: 18px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+
+
+#boutonmenu {
+    font-size: 30px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+
+
+#Menu { 
+    position: fixed;
+    top: 0;
+    left: -250px; /*position de notre menu quand il n'est pas ouvert*/
+    width: 250px;/*largeur*/
+    height: 100%;/*hauteur*/
+    background-color: rgb(0, 0, 0);/*couleur du fond*/
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;/*direction de notre menue*/
+    gap: 20px;
+    transition: transform 0.3s ease;/*transition pour ouvrir le menue*/
+    transform: translateX(0);
+    z-index: 1000;
+}
+
+
+#Menu.show { 
+    transform: translateX(250px);/*decale le menu pour qu'il soit visible*/
+}
+
+
+
+
+.section {
+    display: flex;
+    gap: 20px;
+    margin: 20px;
+    flex-wrap: wrap; 
+}
+
+.section1 {
+    background-color: rgb(31, 86, 9);
+    padding: 10px;
+    align-items: center;
+    
+}
+
+
+ul { 
+    width: 100vw; 
+    padding: 10px; 
+    overflow-x: scroll;
+     white-space: nowrap;
+      scroll-snap-type: x mandatory; } 
+li { display: inline-block; 
+    width: 200px; 
+    background-color: #000000;
+     border: 1px solid #dddddd;
+      padding: 10px;
+       margin: 0 10px; 
+       scroll-snap-align: center;
+        text-align: left; 
+        transition: transform 0.3s; }
+        
+li:nth-child(even) { /*permet d'avoir l'effet echiquier sur nos block*/
+     background-color: rgb(255, 0, 0); 
+    }
+     li img { 
+        width: auto; 
+        max-width: 300px;
+        height: auto; 
+        border-radius: 10px; 
+        display: block; 
+        margin-bottom: 20px; }
+/*carroussel */
+  .swiper {
+      width: 100%;
+      height: 100%;
+    }
+
+    .swiper-slide {
+      text-align: center;
+      font-size: 18px;
+      background: #444;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      height: 400px;
+      object-fit: contain;
+    }
+
+    .swiper-slide {
+      width: 80%;
+    }
+
+    .swiper-slide:nth-child(2n) {
+      width: 60%;
+    }
+
+    .swiper-slide:nth-child(3n) {
+      width: 40%;
+    }
+
+/* animation logo au chargement de la page */
+.box {
+    width: 150px;
+    height: 150px;
+    background-color: lightblue;
+    display: grid;
+    place-items: center;
+    overflow: hidden; /* Empêche l'image de dépasser */
+    transition: background-color 0.5s ease; /* Transition douce pour le hover */
+    cursor: pointer;
+}
+
+.box:hover {
+    background-color: lightcoral;
+}
+
+
+.box-fromto {
+    animation: slide 2s ease-out;
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.box img {
+    display: block;
+    object-fit: cover;
+}
